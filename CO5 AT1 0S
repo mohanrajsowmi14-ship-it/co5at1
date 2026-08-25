@@ -1,0 +1,91 @@
+QUESTION 1
+#!/bin/bash
+
+echo "===== Disk Usage ====="
+df -h
+
+echo ""
+echo "===== Log Directory Usage ====="
+du -sh /var/log
+
+echo ""
+echo "===== Largest Log Files ====="
+du -ah /var/log 2>/dev/null | sort -rh | head -10
+
+echo ""
+echo "===== Log Rotation Status ====="
+systemctl status logrotate.timer --no-pager
+
+
+QUESTION 2
+#!/bin/bash
+
+echo "===== CPU Information ====="
+nproc
+
+echo ""
+echo "===== Scheduler Information ====="
+cat /proc/sys/kernel/sched_rr_timeslice_ms
+
+echo ""
+echo "===== Running Processes ====="
+ps -eo pid,ppid,ni,pri,pcpu,comm --sort=-pcpu | head -10
+
+echo ""
+echo "===== Context Switching ====="
+vmstat 1 3
+
+echo ""
+echo "===== Loaded Kernel Modules ====="
+lsmod | head -10
+
+QUESTION 3
+#!/bin/bash
+
+LOGFILE="access.log"
+OUTPUT="result.txt"
+
+echo "Processing log file..."
+
+time awk '{print $1}' "$LOGFILE" | \
+sort | \
+uniq -c | \
+sort -nr > "$OUTPUT"
+
+echo "Processing completed."
+echo "Output saved to $OUTPUT"
+
+QUESTION 4
+#!/bin/bash
+
+LOGFILE="access.log"
+OUTPUT="result.txt"
+
+echo "Processing log file..."
+
+time awk '{print $1}' "$LOGFILE" | \
+sort | \
+uniq -c | \
+sort -nr > "$OUTPUT"
+
+echo "Processing completed."
+echo "Output saved to $OUTPUT"
+
+QUESTION 5
+
+#!/bin/bash
+
+echo "===== Top CPU Consuming Processes ====="
+
+ps aux --sort=-%cpu | head -10
+
+echo ""
+echo "===== Current CPU Usage ====="
+
+top -b -n 1 | head -15
+
+
+
+
+
+
